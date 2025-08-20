@@ -1,0 +1,36 @@
+<div class="header">
+  <h2>Tareas {{ currentUserId ? '(Proyecto #' + currentUserId + ')' : '' }}</h2>
+  <button mat-flat-button color="primary" (click)="create()">Nueva</button>
+</div>
+
+<mat-card *ngIf="loading">Cargando...</mat-card>
+
+<table mat-table *ngIf="!loading" [dataSource]="tasks" class="mat-elevation-z1 full">
+  <ng-container matColumnDef="id">
+    <th mat-header-cell *matHeaderCellDef> ID </th>
+    <td mat-cell *matCellDef="let t">{{ t.id }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="title">
+    <th mat-header-cell *matHeaderCellDef> Título </th>
+    <td mat-cell *matCellDef="let t">{{ t.title }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="completed">
+    <th mat-header-cell *matHeaderCellDef> Completada </th>
+    <td mat-cell *matCellDef="let t">
+      <mat-checkbox [checked]="t.completed" (change)="toggle(t)"></mat-checkbox>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef> Acciones </th>
+    <td mat-cell *matCellDef="let t">
+      <button mat-stroked-button color="primary" (click)="edit(t)">Editar</button>
+      <button mat-stroked-button color="warn" (click)="delete(t)">Eliminar</button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>

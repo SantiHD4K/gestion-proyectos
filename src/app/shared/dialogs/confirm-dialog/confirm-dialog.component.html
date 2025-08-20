@@ -1,0 +1,8 @@
+<div class="wrap">
+  <h3>{{ data.title }}</h3>
+  <p>{{ data.message }}</p>
+  <div class="actions">
+    <button mat-stroked-button (click)="ref.close(false)">{{ data.cancelText || 'Cancelar' }}</button>
+    <button mat-flat-button color="warn" (click)="ref.close(true)">{{ data.okText || 'Eliminar' }}</button>
+  </div>
+</div>
